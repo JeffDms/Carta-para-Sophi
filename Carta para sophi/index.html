@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Para ti flaquita🩷</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+
+            background:
+                radial-gradient(circle at top left, #e4f7ff, transparent 42%),
+                radial-gradient(circle at bottom right, #c9edfa, transparent 45%),
+                linear-gradient(135deg, #f4fcff, #d9f3ff);
+
+            color: #67535b;
+            overflow-x: hidden;
+        }
+
+
+        #inicio {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 25px;
+            position: relative;
+            z-index: 5;
+
+            transition:
+                opacity 0.7s ease,
+                transform 0.7s ease;
+        }
+
+        .inicio-contenido {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .inicio-contenido h1 {
+            font-size: clamp(2.3rem, 8vw, 4.5rem);
+            color: #df8fa8;
+            margin-bottom: 15px;
+        }
+
+        .inicio-contenido p {
+            font-size: 1.08rem;
+            line-height: 1.7;
+            color: #7b6970;
+            margin-bottom: 35px;
+        }
+
+
+        .sobre-contenedor {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .sobre {
+            width: min(280px, 80vw);
+            height: 180px;
+
+            position: relative;
+
+            background: #f3b6c6;
+
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 20px 50px
+                rgba(156, 116, 140, 0.20);
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .sobre:hover {
+            transform:
+                translateY(-7px)
+                scale(1.03);
+
+            box-shadow:
+                0 25px 55px
+                rgba(156, 116, 140, 0.28);
+        }
+
+        .sobre:active {
+            transform: scale(0.97);
+        }
+
+        .sobre::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 0;
+            height: 0;
+
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 95px solid #f8cad5;
+
+            z-index: 1;
+        }
+
+        .sobre::after {
+            content: "";
+
+            position: absolute;
+
+            bottom: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    transparent 49%,
+                    rgba(255,255,255,0.13) 50%
+                );
+
+            border-radius: 12px;
+
+            pointer-events: none;
+        }
+
+        .corazon-sobre {
+            position: absolute;
+
+            top: 59px;
+            left: 50%;
+
+            transform:
+                translateX(-50%);
+
+            font-size: 43px;
+
+            z-index: 3;
+
+            animation:
+                latidoSobre
+                1.25s
+                infinite;
+        }
+
+        @keyframes latidoSobre {
+
+            0%,
+            100% {
+                transform:
+                    translateX(-50%)
+                    scale(1);
+            }
+
+            50% {
+                transform:
+                    translateX(-50%)
+                    scale(1.17);
+            }
+        }
+
+        .toca-sobre {
+            margin-top: 28px !important;
+            margin-bottom: 0 !important;
+
+            font-size: 0.92rem !important;
+
+            opacity: 0.85;
+        }
+
+        #carta {
+            display: none;
+
+            width: 100%;
+            max-width: 950px;
+
+            margin: 0 auto;
+
+            padding:
+                40px
+                18px
+                100px;
+        }
+
+        #carta.mostrar {
+            display: block;
+
+            animation:
+                aparecerCarta
+                1s ease forwards;
+        }
+
+        @keyframes aparecerCarta {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(35px)
+                    scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+        .papel {
+            width: 100%;
+
+            background:
+                rgba(255,255,255,0.91);
+
+            backdrop-filter:
+                blur(12px);
+
+            -webkit-backdrop-filter:
+                blur(12px);
+
+            border-radius: 28px;
+
+            padding:
+                clamp(
+                    28px,
+                    6vw,
+                    65px
+                );
+
+            border:
+                1px solid
+                rgba(255,255,255,0.9);
+
+            box-shadow:
+                0 30px 80px
+                rgba(94,150,170,0.17);
+        }
+
+
+        .titulo {
+            text-align: center;
+
+            margin-bottom: 55px;
+        }
+
+        .titulo .mini {
+            color: #e69bb0;
+
+            font-size: 0.82rem;
+
+            letter-spacing: 3px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 12px;
+        }
+
+        .titulo h1 {
+            font-size:
+                clamp(
+                    2.5rem,
+                    8vw,
+                    5rem
+                );
+
+            color: #df8fa8;
+
+            margin:
+                10px 0
+                15px;
+        }
+
+        .titulo p {
+            max-width: 600px;
+
+            margin: auto;
+
+            color: #8c7a81;
+
+            font-size: 1.08rem;
+
+            line-height: 1.7;
+        }
+
+        .fila-monitos {
+            margin-top: 20px;
+
+            font-size: 1.8rem;
+
+            letter-spacing: 7px;
+        }
+
+
+        .mensaje {
+            max-width: 680px;
+
+            margin:
+                0 auto
+                65px;
+
+            font-size: 1.1rem;
+
+            line-height: 1.9;
+        }
+
+        .mensaje p {
+            margin-bottom: 24px;
+        }
+
+        .destacado {
+            text-align: center;
+
+            color: #dc89a3;
+
+            font-size:
+                clamp(
+                    1.5rem,
+                    5vw,
+                    2.2rem
+                );
+
+            font-weight: 700;
+
+            line-height: 1.5;
+
+            margin:
+                45px 0;
+        }
+
+
+        .seccion {
+            margin:
+                75px 0;
+        }
+
+        .seccion h2 {
+            text-align: center;
+
+            color: #df8fa8;
+
+            font-size:
+                clamp(
+                    1.8rem,
+                    5vw,
+                    2.5rem
+                );
+
+            margin-bottom: 12px;
+        }
+
+        .subtitulo {
+            max-width: 600px;
+
+            margin:
+                0 auto
+                35px;
+
+            text-align: center;
+
+            color: #89787e;
+
+            line-height: 1.7;
+        }
+
+
+        .galeria {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .foto {
+            position: relative;
+
+            width: 100%;
+
+            aspect-ratio: 4 / 5;
+
+            overflow: hidden;
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #e9f8ff,
+                    #fce8ee
+                );
+
+            border:
+                2px solid
+                rgba(255,255,255,0.85);
+
+            box-shadow:
+                0 12px 30px
+                rgba(120,140,155,0.16);
+
+            transition:
+                transform 0.35s ease,
+                box-shadow 0.35s ease;
+
+            cursor: pointer;
+        }
+
+        .foto:hover {
+            transform:
+                translateY(-7px);
+
+            box-shadow:
+                0 18px 35px
+                rgba(120,140,155,0.22);
+        }
+
+
+        .foto-sorpresa img {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            opacity: 0;
+
+            transform:
+                scale(1.08);
+
+            transition:
+                opacity 0.7s ease,
+                transform 0.7s ease;
+        }
+
+
+        .tapa-foto {
+            position: absolute;
+
+            inset: 0;
+
+            z-index: 2;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 25px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #e9f8ff,
+                    #fce8ee
+                );
+
+            color: #d9849f;
+
+            transition:
+                opacity 0.55s ease,
+                transform 0.55s ease;
+        }
+
+        .tapa-foto span {
+            display: block;
+
+            font-size: 3.2rem;
+
+            margin-bottom: 15px;
+
+            animation:
+                pequenoLatido
+                1.5s infinite;
+        }
+
+        .tapa-foto p {
+            font-size: 1rem;
+
+            font-weight: 600;
+
+            line-height: 1.5;
+        }
+
+        .tapa-foto small {
+            display: block;
+
+            margin-top: 8px;
+
+            color: #a88d96;
+
+            font-size: 0.8rem;
+        }
+
+        @keyframes pequenoLatido {
+
+            0%,
+            100% {
+                transform:
+                    scale(1);
+            }
+
+            50% {
+                transform:
+                    scale(1.1);
+            }
+        }
+
+
+        .foto-sorpresa.revelada img {
+            opacity: 1;
+
+            transform:
+                scale(1);
+        }
+
+        .foto-sorpresa.revelada .tapa-foto {
+            opacity: 0;
+
+            transform:
+                scale(1.08);
+
+            pointer-events: none;
+        }
+
+
+        .amor {
+            background:
+                linear-gradient(
+                    135deg,
+                    #eefaff,
+                    #fceaf0
+                );
+
+            border-radius: 26px;
+
+            padding:
+                45px
+                30px;
+
+            text-align: center;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.9);
+
+            box-shadow:
+                0 15px 35px
+                rgba(119,160,177,0.12);
+        }
+
+        .amor h2 {
+            margin-bottom: 12px;
+        }
+
+        .amor p {
+            color: #807178;
+
+            line-height: 1.7;
+
+            margin-bottom: 25px;
+        }
+
+        #porcentaje {
+            color: #df8fa8;
+
+            font-size:
+                clamp(
+                    2.5rem,
+                    8vw,
+                    4rem
+                );
+
+            font-weight: 700;
+
+            margin:
+                18px 0;
+        }
+
+        .barra {
+            width: 100%;
+            max-width: 600px;
+
+            height: 28px;
+
+            margin:
+                25px auto;
+
+            overflow: hidden;
+
+            background: white;
+
+            border-radius: 100px;
+
+            box-shadow:
+                inset
+                0 2px 8px
+                rgba(0,0,0,0.07);
+        }
+
+        #progreso {
+            width: 0%;
+
+            height: 100%;
+
+            border-radius: 100px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #f6c2d0,
+                    #e79ab0
+                );
+
+            transition:
+                width
+                3s
+                cubic-bezier(.22,.61,.36,1);
+        }
+
+        .boton {
+            border: none;
+
+            border-radius: 100px;
+
+            padding:
+                15px
+                30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f3b6c6,
+                    #df8fa8
+                );
+
+            color: white;
+
+            font-size: 1rem;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 25px
+                rgba(223,143,168,0.25);
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .boton:hover {
+            transform:
+                translateY(-3px)
+                scale(1.02);
+
+            box-shadow:
+                0 14px 30px
+                rgba(223,143,168,0.32);
+        }
+
+        .boton:active {
+            transform:
+                scale(0.97);
+        }
+
+        #resultado-amor {
+            min-height: 40px;
+
+            margin-top: 22px;
+
+            color: #df8fa8;
+
+            font-size: 1.25rem;
+
+            font-weight: 700;
+
+            line-height: 1.5;
+        }
+
+
+        .final {
+            margin-top: 85px;
+
+            text-align: center;
+        }
+
+        .monitos-final {
+            font-size: 1.8rem;
+
+            margin-bottom: 15px;
+
+            letter-spacing: 6px;
+        }
+
+        .corazon-final {
+            display: inline-block;
+
+            font-size: 65px;
+
+            animation:
+                latidoFinal
+                1.2s infinite;
+        }
+
+        @keyframes latidoFinal {
+
+            0%,
+            100% {
+                transform:
+                    scale(1);
+            }
+
+            50% {
+                transform:
+                    scale(1.18);
+            }
+        }
+
+        .final h2 {
+            color: #df8fa8;
+
+            font-size:
+                clamp(
+                    2rem,
+                    6vw,
+                    3.5rem
+                );
+
+            margin:
+                20px 0
+                15px;
+        }
+
+        .final p {
+            color: #776970;
+
+            line-height: 1.7;
+        }
+
+        .firma {
+            margin-top: 45px;
+
+            color: #b5798c;
+
+            font-size: 1.1rem;
+
+            font-style: italic;
+
+            line-height: 1.8;
+        }
+
+
+        .flotante {
+            position: fixed;
+
+            bottom: -60px;
+
+            pointer-events: none;
+
+            z-index: 20;
+
+            animation:
+                subirFlotante
+                linear
+                forwards;
+
+            filter:
+                drop-shadow(
+                    0 4px 5px
+                    rgba(255,255,255,0.5)
+                );
+        }
+
+        @keyframes subirFlotante {
+
+            0% {
+                transform:
+                    translateY(0)
+                    rotate(0deg);
+
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.9;
+            }
+
+            90% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform:
+                    translateY(-115vh)
+                    rotate(300deg);
+
+                opacity: 0;
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .galeria {
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+                gap: 14px;
+            }
+
+            .papel {
+                border-radius: 22px;
+            }
+
+            .mensaje {
+                font-size: 1.03rem;
+            }
+
+            .seccion {
+                margin:
+                    60px 0;
+            }
+
+            .amor {
+                padding:
+                    35px
+                    20px;
+            }
+        }
+
+
+        @media (max-width: 480px) {
+
+            #carta {
+                padding:
+                    20px
+                    11px
+                    70px;
+            }
+
+            .papel {
+                padding:
+                    30px
+                    20px;
+
+                border-radius: 20px;
+            }
+
+            .titulo {
+                margin-bottom: 45px;
+            }
+
+            .titulo .mini {
+                letter-spacing: 2px;
+
+                font-size: 0.72rem;
+            }
+
+            .mensaje {
+                line-height: 1.8;
+            }
+
+            .galeria {
+                grid-template-columns: 1fr;
+
+                gap: 18px;
+            }
+
+            .foto {
+                max-width: 390px;
+
+                margin: auto;
+            }
+
+            .fila-monitos {
+                font-size: 1.6rem;
+
+                letter-spacing: 4px;
+            }
+
+            .amor {
+                border-radius: 20px;
+
+                padding:
+                    32px
+                    16px;
+            }
+
+            .boton {
+                width: 100%;
+
+                max-width: 320px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <section id="inicio">
+
+        <div class="inicio-contenido">
+
+            <h1>
+                Para ti 🩷
+            </h1>
+
+            <p>
+                No soy muy bueno haciendo esto Jejejeje,
+                pero quería hacerte algo diferente. 🐵💕
+            </p>
+
+
+            <div class="sobre-contenedor">
+
+                <div
+                    class="sobre"
+                    onclick="abrirCarta()"
+                    role="button"
+                    aria-label="Abrir carta"
+                >
+
+                    <div class="corazon-sobre">
+                        🐵🩷
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <p class="toca-sobre">
+                Ábrelo si?🐒💌
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <main id="carta">
+
+        <div class="papel">
+
+
+            <header class="titulo">
+
+                <div class="mini">
+                    Esto es para ti
+                </div>
+
+
+                <h1>
+                    Flaquita linda 🩷
+                </h1>
+
+
+                <p>
+                    No sabía exactamente cómo decirte
+                    todo esto, así que se me ocurrió
+                    hacerlo de esta forma.
+                </p>
+
+
+                <div class="fila-monitos">
+                    🐒 🩷 🐵
+                </div>
+
+            </header>
+
+
+
+            <section class="mensaje">
+
+                <p>
+                    La verdad no sé cómo empezar esto sin que
+                    suene demasiado cursi :) , pero quería que
+                    supieras que me hace muy feliz tenerte en mi vida y te extraño mucho,
+                    no se como te haga sentir esto pero lo hago con mucho cariño.
+                </p>
+
+
+                <p>
+                    Me gusta pasar tiempo contigo, hablar contigo,
+                    molestarte, reírnos por cualquier tontería
+                    y hasta esos momentos en los que no estamos
+                    haciendo nada. 
+                    Siento que contigo hasta lo más simple se vuelve bonito.
+                </p>
+
+
+                <div class="destacado">
+                    Y sí... 😁 te quiero un montón. 🐵🩷
+                </div>
+
+
+                <p>
+                    Obviamente no todo siempre va a ser perfecto,
+                    pero aun así quiero seguir compartiendo cosas
+                    contigo, hacer más recuerdos, salir, reírnos
+                    y seguir conociéndonos cada vez más.
+                </p>
+
+
+                <p>
+                    Tal vez esto no sea la cosa más increíble
+                    del mundo, pero la hice pensando en ti,
+                    y para mí eso ya la hace especial. 🩷
+                </p>
+
+            </section>
+
+
+
+            <section class="seccion">
+
+                <h2>
+                    Algunos de nuestros recuerdos 📸🩷
+                </h2>
+
+
+                <p class="subtitulo">
+                    Te dejé algunas cositas escondidas.
+                    Toca cada cuadrito para descubrirlas.
+                </p>
+
+
+                <div class="galeria">
+
+
+                    <div
+                        class="foto foto-sorpresa"
+                        onclick="revelarFoto(this)"
+                    >
+
+                        <div class="tapa-foto">
+
+                            <span>
+                                📷
+                            </span>
+
+                            <p>
+                                Toca si? 🩷
+                            </p>
+
+                            <small>
+                                Prometo que no muerde JAJA
+                            </small>
+
+                        </div>
+
+
+                        <img
+                            src="2.jpeg"
+                            alt="Nuestro primer recuerdo"
+                        >
+
+                    </div>
+
+
+                    <div
+                        class="foto foto-sorpresa"
+                        onclick="revelarFoto(this)"
+                    >
+
+                        <div class="tapa-foto">
+
+                            <span>
+                                🐒🩷
+                            </span>
+
+                            <p>
+                                A ver si recuerdas esta...
+                            </p>
+
+                            <small>
+                                Toca aquí 🐵
+                            </small>
+
+                        </div>
+
+
+                        <img
+                            src="3.jpeg"
+                            alt="Nuestro segundo recuerdo"
+                        >
+
+                    </div>
+
+
+
+                    <div
+                        class="foto foto-sorpresa"
+                        onclick="revelarFoto(this)"
+                    >
+
+                        <div class="tapa-foto">
+
+                            <span>
+                                💕
+                            </span>
+
+                            <p>
+                                Y todavía queda otra...
+                            </p>
+
+                            <small>
+                                Tócala 🩷
+                            </small>
+
+                        </div>
+
+
+                        <img
+                            src="4.jpeg"
+                            alt="Nuestro tercer recuerdo"
+                        >
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+
+            <section class="seccion amor">
+
+                <h2>
+                    ¿Cuánto te quiero? 🩷
+                </h2>
+
+
+                <p>
+                    Un pequeño grupo de monitos intentará calcularlo...
+                    🐒
+                </p>
+
+
+                <div id="porcentaje">
+                    0%
+                </div>
+
+
+                <div class="barra">
+
+                    <div id="progreso"></div>
+
+                </div>
+
+
+                <button
+                    id="botonAmor"
+                    class="boton"
+                    onclick="medirAmor()"
+                >
+
+                    A ver cuánto sale 🩷
+
+                </button>
+
+
+                <div id="resultado-amor"></div>
+
+            </section>
+
+
+
+            <section class="final">
+
+                <div class="monitos-final">
+                    🐒 🩷 🐵
+                </div>
+
+
+                <div class="corazon-final">
+                    🩷
+                </div>
+
+
+                <h2>
+                    En resumen... pues si me gustas mucho.
+                </h2>
+
+
+                <p>
+                    Y espero que todavía nos falten
+                    un montón de momentos juntos. 🐵🩷
+                </p>
+
+
+                <div class="firma">
+
+                    Con mucho cariño,
+
+                    <br><br>
+
+                    Daniel 🐒🩷
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+
+    <script>
+
+
+        function abrirCarta() {
+
+            const inicio =
+                document.getElementById(
+                    "inicio"
+                );
+
+            const carta =
+                document.getElementById(
+                    "carta"
+                );
+
+
+            inicio.style.opacity =
+                "0";
+
+
+            inicio.style.transform =
+                "scale(1.03)";
+
+
+            setTimeout(() => {
+
+                inicio.style.display =
+                    "none";
+
+
+                carta.classList.add(
+                    "mostrar"
+                );
+
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+
+                crearMuchosFlotantes();
+
+            }, 650);
+
+        }
+
+
+        function revelarFoto(elemento) {
+
+
+
+            if (
+                elemento.classList.contains(
+                    "revelada"
+                )
+            ) {
+
+                return;
+
+            }
+
+
+            elemento.classList.add(
+                "revelada"
+            );
+
+
+  
+
+            for (
+                let i = 0;
+                i < 5;
+                i++
+            ) {
+
+                setTimeout(() => {
+
+                    crearFlotante();
+
+                }, i * 130);
+
+            }
+
+        }
+
+
+
+
+        let calculandoAmor =
+            false;
+
+
+        function medirAmor() {
+
+            if (calculandoAmor) {
+                return;
+            }
+
+
+            calculandoAmor =
+                true;
+
+
+            const progreso =
+                document.getElementById(
+                    "progreso"
+                );
+
+
+            const porcentaje =
+                document.getElementById(
+                    "porcentaje"
+                );
+
+
+            const resultado =
+                document.getElementById(
+                    "resultado-amor"
+                );
+
+
+            const boton =
+                document.getElementById(
+                    "botonAmor"
+                );
+
+
+            progreso.style.transition =
+                "none";
+
+
+            progreso.style.width =
+                "0%";
+
+
+            porcentaje.textContent =
+                "0%";
+
+
+            resultado.textContent =
+                "";
+
+
+            boton.disabled =
+                true;
+
+
+            boton.style.opacity =
+                "0.7";
+
+
+            /*
+                Forzar reinicio visual
+            */
+
+            void progreso.offsetWidth;
+
+
+            progreso.style.transition =
+                "width 3s cubic-bezier(.22,.61,.36,1)";
+
+
+            progreso.style.width =
+                "100%";
+
+
+            let numero =
+                0;
+
+
+            const intervalo =
+                setInterval(() => {
+
+                    numero++;
+
+
+                    porcentaje.textContent =
+                        numero + "%";
+
+
+                    if (
+                        numero >= 100
+                    ) {
+
+                        clearInterval(
+                            intervalo
+                        );
+
+
+                        setTimeout(() => {
+
+                            porcentaje.innerHTML =
+                                "∞ 🩷";
+
+
+                            resultado.innerHTML =
+                                "jijooo... parece que ni ellos lo pudieron calcular 🐵🩷";
+
+
+                            crearMuchosFlotantes();
+
+
+                            boton.disabled =
+                                false;
+
+
+                            boton.style.opacity =
+                                "1";
+
+
+                            calculandoAmor =
+                                false;
+
+                        }, 500);
+
+                    }
+
+                }, 30);
+
+        }
+
+
+
+        function crearFlotante() {
+
+            const elemento =
+                document.createElement(
+                    "div"
+                );
+
+
+            elemento.className =
+                "flotante";
+
+
+            const figuras = [
+
+                "🩷",
+                "💕",
+                "🩵",
+                "🤍",
+                "🩷",
+                "💕",
+                "🩷",
+                "🐒",
+                "🐵"
+
+            ];
+
+
+            elemento.textContent =
+                figuras[
+                    Math.floor(
+                        Math.random()
+                        *
+                        figuras.length
+                    )
+                ];
+
+
+            elemento.style.left =
+                Math.random()
+                * 100
+                + "vw";
+
+
+            elemento.style.fontSize =
+                (
+                    17
+                    +
+                    Math.random()
+                    * 24
+                )
+                +
+                "px";
+
+
+            const duracion =
+                5
+                +
+                Math.random()
+                * 4;
+
+
+            elemento.style.animationDuration =
+                duracion
+                +
+                "s";
+
+
+            document.body.appendChild(
+                elemento
+            );
+
+
+            setTimeout(() => {
+
+                elemento.remove();
+
+            }, duracion * 1000);
+
+        }
+
+
+
+        function crearMuchosFlotantes() {
+
+            let cantidad =
+                0;
+
+
+            const intervalo =
+                setInterval(() => {
+
+                    crearFlotante();
+
+
+                    cantidad++;
+
+
+                    if (
+                        cantidad >= 14
+                    ) {
+
+                        clearInterval(
+                            intervalo
+                        );
+
+                    }
+
+                }, 150);
+
+        }
+
+
+        setInterval(() => {
+
+            const carta =
+                document.getElementById(
+                    "carta"
+                );
+
+
+            if (
+                carta.classList.contains(
+                    "mostrar"
+                )
+            ) {
+
+                crearFlotante();
+
+            }
+
+        }, 3000);
+
+    </script>
+
+</body>
+</html>
